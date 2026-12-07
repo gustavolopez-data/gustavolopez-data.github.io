@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gustavo López · Data Analyst | GUSDATA</title>
+<meta name="description" content="Portafolio de Gustavo López, Data Analyst en Lima, Perú. Power BI, SQL Server, Python y Azure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0912; --surface:#14101f; --surface-2:#1c1730; --line:#2a2342;
+  --ink:#f3f0fa; --ink-2:#b9b2cc; --ink-3:#8a83a0;
+  --violet:#8b5cf6; --violet-hi:#b48cff; --hist:#7d7a8c;
+  --good:#4ade80; --bad:#f87171;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--violet-hi);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.eyebrow{font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-hi);margin-bottom:14px}
+.lead{color:var(--ink-2);font-size:17px;max-width:720px}
+.muted{color:var(--ink-3)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,9,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:.02em;font-size:18px;color:var(--ink)}
+.logo span{color:var(--violet-hi)}
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav ul a{color:var(--ink-2);font-size:14px;font-weight:500}
+nav ul a:hover{color:var(--ink);text-decoration:none}
+@media(max-width:720px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:96px 0 88px;border-top:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(139,92,246,.28),transparent 62%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;position:relative}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin-bottom:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--violet-hi),#e0c3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin-bottom:24px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{text-decoration:none;border-color:var(--violet)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn.primary:hover{background:#7c4ee8}
+.avatar{width:100%;max-width:340px;aspect-ratio:1;justify-self:center;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#2a1d4d,#120d20 70%);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 10px rgba(139,92,246,.06),0 30px 80px rgba(139,92,246,.18)}
+.avatar b{display:block;font-size:52px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,#a46bff,#d8b4fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.avatar small{font:500 13px 'JetBrains Mono',monospace;letter-spacing:.3em;color:var(--ink-2)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.avatar{max-width:240px;order:-1}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font:500 12px 'JetBrains Mono',monospace;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+
+/* case study */
+.case-head{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:32px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi .label{font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.kpi .val{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.kpi .from{font-size:13px;color:var(--ink-3);margin-top:10px}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;margin-left:6px}
+.delta.bad{color:var(--bad)} .delta.good{color:var(--good)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.chart-card h3{font-size:16px;margin-bottom:4px}
+.chart-card p.sub{font-size:13px;color:var(--ink-3);margin-bottom:14px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink-2);margin-bottom:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:Inter,sans-serif;fill:var(--ink-3);font-size:11px}
+.chart .val-label{fill:var(--ink-2);font-size:11px;font-weight:600}
+.chart .grid line{stroke:var(--line);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:#0b0912;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink);white-space:nowrap;opacity:0;transform:translate(-50%,-110%);transition:opacity .12s;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tip b{display:block;margin-bottom:2px}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.insight{border-left:3px solid var(--violet);padding:4px 0 4px 16px}
+.insight b{display:block;margin-bottom:4px}
+.insight p{color:var(--ink-2);font-size:15px}
+.fix-list{list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}
+.fix-list li{display:grid;grid-template-columns:28px 1fr;gap:10px;color:var(--ink-2);font-size:15px}
+.fix-list li span{font:600 12px 'JetBrains Mono',monospace;color:var(--violet-hi);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;height:24px;display:grid;place-items:center}
+figure img{width:100%;border-radius:10px;background:#fff;display:block}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:10px}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--violet-hi);font-size:14px;font-weight:600}
+table.data{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+table.data th,table.data td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{color:var(--ink-3);font-weight:600}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:36px}
+.project{display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.project:hover{border-color:var(--violet);transform:translateY(-2px)}
+.project p{color:var(--ink-2);font-size:15px;flex:1}
+.project .links{margin-top:18px;font-weight:600;font-size:14px}
+.ph{border:1px dashed var(--line);border-radius:10px;aspect-ratio:16/9;display:grid;place-items:center;color:var(--ink-3);font-size:13px;margin-bottom:18px;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(139,92,246,.04) 10px 20px)}
+
+footer{border-top:1px solid var(--line);padding:56px 0 40px}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.copy{margin-top:48px;font-size:13px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#">GUS<span>DATA</span></a>
+  <ul>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#caso">Caso destacado</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="badge"><span class="dot"></span>Lima, Perú · Disponible para nuevos proyectos</div>
+    <h1>Convierto datos en <em>decisiones</em>.</h1>
+    <p class="lead">Soy <strong>Gustavo López</strong>, Data Analyst. Integro, modelo y visualizo datos con
+      Power BI, SQL Server, Python y Azure para que los equipos entiendan qué está pasando y qué hacer después.</p>
+    <div class="btns">
+      <a class="btn primary" href="#caso">Ver caso destacado →</a>
+      <a class="btn" href="https://github.com/Gustavo123-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="avatar" aria-hidden="true"><div><b>GUSDATA</b><small>DATA ANALYST</small></div></div>
+</div></header>
+
+<section id="sobre-mi"><div class="wrap">
+  <p class="eyebrow">Sobre mí</p>
+  <h2>Del dato crudo al insight accionable</h2>
+  <p class="lead">Me especializo en el ciclo completo del análisis: extracción y modelado en SQL, limpieza y
+    exploración en Python, y dashboards ejecutivos en Power BI. Me importa que cada conclusión esté respaldada por los datos,
+    incluso cuando el resultado no es el que se esperaba.</p>
+  <div class="skills">
+    <div class="card"><h3>Visualización & BI</h3><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Plotly</span></div></div>
+    <div class="card"><h3>Bases de datos</h3><div class="tags"><span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">Azure Synapse</span></div></div>
+    <div class="card"><h3>Análisis & ML</h3><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">RStudio</span></div></div>
+    <div class="card"><h3>Negocio</h3><div class="tags"><span class="tag">KPIs</span><span class="tag">Storytelling</span><span class="tag">Automatización</span></div></div>
+  </div>
+</div></section>
+
+<section id="caso"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <p class="eyebrow">Caso destacado · Python · Call center</p>
+      <h2>Evaluación de Impacto de un Chatbot de IA en Atención al Cliente</h2>
+      <p class="lead">Un call center implementó un chatbot de IA para apoyar a sus asesores. Comparé 3 meses de operación
+        sin chatbot (3,000 registros agregados) con 3 meses de uso (10,000 interacciones) para medir si realmente mejoró la atención.</p>
+    </div>
+    <a class="btn" href="Evaluacion_Impacto_Chatbot_IA.ipynb" download>Descargar notebook ↓</a>
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi"><div class="label">Consultas resueltas</div><div class="val">40.5%</div><div class="from">59.5% sin resolver</div></div>
+    <div class="card kpi"><div class="label">Evaluación promedio (1–5)</div><div class="val">3.02<span class="delta bad">▼ 19%</span></div><div class="from">Antes: 3.75</div></div>
+    <div class="card kpi"><div class="label">Reformulaciones por consulta</div><div class="val">2.00<span class="delta bad">▲ 16%</span></div><div class="from">Antes: 1.72</div></div>
+    <div class="card kpi"><div class="label">Tiempo de respuesta</div><div class="val">6.25 s<span class="delta bad">▲ 4%</span></div><div class="from">Antes: 6.02 s</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card chart-card">
+      <h3>Evaluación promedio por categoría</h3>
+      <p class="sub">Escala 1–5. Bajó en las 6 categorías.</p>
+      <div class="legend"><span><i style="background:var(--hist)"></i>Histórico</span><span><i style="background:var(--violet)"></i>Con chatbot</span></div>
+      <div class="chart" id="c-eval"></div>
+    </div>
+    <div class="card chart-card">
+      <h3>Reformulaciones promedio por categoría</h3>
+      <p class="sub">Intentos hasta obtener una respuesta útil.</p>
+      <div class="legend"><span><i style="background:var(--hist)"></i>Histórico</span><span><i style="background:var(--violet)"></i>Con chatbot</span></div>
+      <div class="chart" id="c-reform"></div>
+    </div>
+  </div>
+
+  <div class="card chart-card" style="margin-top:16px">
+    <h3>Tiempo de respuesta diario (segundos)</h3>
+    <p class="sub">Sep 2024 – Mar 2025. La línea punteada marca el promedio de cada periodo.</p>
+    <div class="legend"><span><i style="background:var(--hist)"></i>Histórico · prom. 6.02 s</span><span><i style="background:var(--violet)"></i>Con chatbot · prom. 6.25 s</span></div>
+    <div class="chart" id="c-trend"></div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card chart-card">
+      <h3>% de consultas resueltas según la confianza de la IA</h3>
+      <p class="sub">Más confianza no implica más resolución: el modelo no está calibrado.</p>
+      <div class="chart" id="c-conf"></div>
+    </div>
+    <div class="card chart-card">
+      <h3>Modelo predictivo: matriz de confusión</h3>
+      <p class="sub">Random Forest para anticipar la categoría de la consulta.</p>
+      <figure><img src="assets/confusion.png" alt="Matriz de confusión del modelo Random Forest: valores similares en toda la matriz, sin diagonal dominante" loading="lazy">
+        <figcaption>Accuracy ≈ 16%, igual al azar (1/6). Las variables de contexto no predicen la categoría → siguiente paso: NLP sobre el texto de la consulta.</figcaption></figure>
+    </div>
+  </div>
+
+  <h3 style="margin-top:48px">Hallazgos y recomendaciones</h3>
+  <div class="insights">
+    <div class="insight"><b>Priorizar Facturación y Devoluciones</b><p>Son las peor evaluadas y las que más reformulaciones generan: reentrenar el chatbot con sus casos mal calificados.</p></div>
+    <div class="insight"><b>Resolver al primer intento</b><p>Respuestas guiadas, pasos numerados y opciones sugeridas para bajar de 2 reformulaciones por consulta.</p></div>
+    <div class="insight"><b>No confiar solo en el % de confianza</b><p>Derivar a un asesor humano usando también reformulaciones ≥ 2 y feedback negativo.</p></div>
+    <div class="insight"><b>Medir el impacto con A/B</b><p>Registrar la tasa de resolución en ambos escenarios para comparar con una métrica equivalente.</p></div>
+  </div>
+
+  <details class="card" style="margin-top:32px">
+    <summary>Revisión de la versión original del análisis (2024)</summary>
+    <p class="muted" style="margin-top:12px;font-size:15px">Este análisis nació como una prueba técnica. Al revisarlo con más experiencia corregí:</p>
+    <ul class="fix-list">
+      <li><span>1</span>Una conclusión decía que las consultas habían bajado, pero el gráfico mostraba lo contrario porque comparaba filas de tablas con distinta granularidad.</li>
+      <li><span>2</span>La evaluación no "mejoró en algunas categorías": bajó en todas.</li>
+      <li><span>3</span>El 59.6% eran consultas <em>no</em> resueltas, no resueltas.</li>
+      <li><span>4</span>En la matriz de confusión, los valores 80 y 74 eran errores (fuera de la diagonal), no aciertos. Además faltaba compararlo con una línea base.</li>
+      <li><span>5</span>Las stopwords en inglés eliminaban el "no" de los comentarios: "no resolvió" se leía como "resolvió".</li>
+      <li><span>6</span>Cambié los gráficos de torta para promedios por barras y el indicador todo verde por una escala rojo, ámbar y verde.</li>
+    </ul>
+  </details>
+</div></section>
+
+<section id="proyectos"><div class="wrap">
+  <p class="eyebrow">Más proyectos</p>
+  <h2>Proyectos</h2>
+  <p class="lead">Repositorios y dashboards en los que he trabajado.</p>
+  <div class="projects">
+    <div class="card project">
+      <div class="ph">Captura del dashboard (próximamente)</div>
+      <h3>BI &amp; Data Analysis Portfolio</h3>
+      <p>Dashboards interactivos en Power BI, análisis predictivo, modelado de datos y automatización de procesos para distintas industrias.</p>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">Python</span><span class="tag">RStudio</span></div>
+      <div class="links"><a href="https://github.com/Gustavo123-hub" target="_blank" rel="noopener">Ver en GitHub →</a></div>
+    </div>
+    <div class="card project">
+      <div class="ph">Diagrama / captura (próximamente)</div>
+      <h3>Proyecto GustavoML</h3>
+      <p>Proyecto de datos desarrollado en SQL Server con T-SQL.</p>
+      <div class="tags"><span class="tag">T-SQL</span><span class="tag">SQL Server</span></div>
+      <div class="links"><a href="https://github.com/Gustavo123-hub/Proyecto_GustavoML" target="_blank" rel="noopener">Ver repositorio →</a></div>
+    </div>
+    <div class="card project">
+      <div class="ph">Diagrama / captura (próximamente)</div>
+      <h3>Azure Synapse</h3>
+      <p>Proyecto de integración y análisis de datos en la nube con Azure Synapse Analytics.</p>
+      <div class="tags"><span class="tag">Azure Synapse</span><span class="tag">SQL</span></div>
+      <div class="links"><a href="https://github.com/Gustavo123-hub/Azure-Synapse" target="_blank" rel="noopener">Ver repositorio →</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer id="contacto"><div class="wrap">
+  <p class="eyebrow">Contacto</p>
+  <h2>¿Trabajamos juntos?</h2>
+  <p class="lead">Estoy abierto a oportunidades como Data Analyst / BI Analyst. Escríbeme y conversemos.</p>
+  <div class="contact">
+    <a class="btn primary" href="https://github.com/Gustavo123-hub" target="_blank" rel="noopener">GitHub</a>
+    <!-- Reemplaza los enlaces de abajo con los tuyos -->
+    <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="mailto:tu-correo@ejemplo.com">Correo</a>
+  </div>
+  <p class="copy">© 2026 Gustavo López · GUSDATA</p>
+</div></footer>
+
+<script>
+const DATA = {"cats": ["Cuenta y Acceso", "Soporte Técnico", "Envíos y Logística", "Devoluciones", "Promociones y Descuentos", "Facturación"], "eval_hist": [3.78, 3.78, 3.75, 3.74, 3.72, 3.7], "eval_bot": [3.07, 3.06, 3.01, 3.01, 3.01, 2.93], "ref_hist": [1.68, 1.73, 1.73, 1.71, 1.72, 1.74], "ref_bot": [1.98, 1.97, 2.01, 2.05, 1.99, 2.02], "conf": {"x": ["0-50", "51-60", "61-70", "71-80", "81-90", "91-100"], "y": [34.25, 42.22, 40.57, 40.91, 40.77, 38.42]}, "trend_hist": {"x": ["2024-09-04", "2024-09-05", "2024-09-06", "2024-09-07", "2024-09-08", "2024-09-09", "2024-09-10", "2024-09-11", "2024-09-12", "2024-09-13", "2024-09-14", "2024-09-15", "2024-09-16", "2024-09-17", "2024-09-18", "2024-09-19", "2024-09-20", "2024-09-21", "2024-09-22", "2024-09-23", "2024-09-24", "2024-09-25", "2024-09-26", "2024-09-27", "2024-09-28", "2024-09-29", "2024-09-30", "2024-10-01", "2024-10-02", "2024-10-03", "2024-10-04", "2024-10-05", "2024-10-06", "2024-10-07", "2024-10-08", "2024-10-09", "2024-10-10", "2024-10-11", "2024-10-12", "2024-10-13", "2024-10-14", "2024-10-15", "2024-10-16", "2024-10-17", "2024-10-18", "2024-10-19", "2024-10-20", "2024-10-21", "2024-10-22", "2024-10-23", "2024-10-24", "2024-10-25", "2024-10-26", "2024-10-27", "2024-10-28", "2024-10-29", "2024-10-30", "2024-10-31", "2024-11-01", "2024-11-02", "2024-11-03", "2024-11-04", "2024-11-05", "2024-11-06", "2024-11-07", "2024-11-08", "2024-11-09", "2024-11-10", "2024-11-11", "2024-11-12", "2024-11-13", "2024-11-14", "2024-11-15", "2024-11-16", "2024-11-17", "2024-11-18", "2024-11-19", "2024-11-20", "2024-11-21", "2024-11-22", "2024-11-23", "2024-11-24", "2024-11-25", "2024-11-26", "2024-11-27", "2024-11-28", "2024-11-29", "2024-11-30", "2024-12-01", "2024-12-02", "2024-12-03"], "y": [5.62, 5.58, 5.8, 6.52, 6.23, 5.6, 5.45, 6.34, 6.21, 5.92, 6.46, 6.05, 5.9, 6.84, 5.99, 6.08, 5.66, 6.07, 6.22, 5.69, 5.81, 6.18, 6.28, 6.47, 6.23, 6.47, 6.29, 5.88, 5.16, 5.78, 5.92, 5.6, 6.04, 6.52, 6.02, 5.86, 5.33, 5.82, 6.13, 5.66, 6.85, 5.83, 6.15, 5.86, 5.34, 5.82, 5.9, 5.92, 5.97, 5.71, 6.56, 5.67, 5.96, 5.75, 6.78, 6.24, 5.77, 5.55, 5.82, 5.84, 5.94, 5.95, 6.29, 6.57, 6.15, 5.96, 6.37, 5.77, 5.69, 6.29, 6.05, 5.98, 6.04, 5.34, 5.68, 6.29, 5.62, 5.84, 6.01, 6.78, 5.88, 6.13, 5.96, 6.0, 6.16, 6.47, 6.46, 6.0, 6.2, 6.28, 6.28]}, "trend_bot": {"x": ["2024-12-03", "2024-12-04", "2024-12-05", "2024-12-06", "2024-12-07", "2024-12-08", "2024-12-09", "2024-12-10", "2024-12-11", "2024-12-12", "2024-12-13", "2024-12-14", "2024-12-15", "2024-12-16", "2024-12-17", "2024-12-18", "2024-12-19", "2024-12-20", "2024-12-21", "2024-12-22", "2024-12-23", "2024-12-24", "2024-12-25", "2024-12-26", "2024-12-27", "2024-12-28", "2024-12-29", "2024-12-30", "2024-12-31", "2025-01-01", "2025-01-02", "2025-01-03", "2025-01-04", "2025-01-05", "2025-01-06", "2025-01-07", "2025-01-08", "2025-01-09", "2025-01-10", "2025-01-11", "2025-01-12", "2025-01-13", "2025-01-14", "2025-01-15", "2025-01-16", "2025-01-17", "2025-01-18", "2025-01-19", "2025-01-20", "2025-01-21", "2025-01-22", "2025-01-23", "2025-01-24", "2025-01-25", "2025-01-26", "2025-01-27", "2025-01-28", "2025-01-29", "2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-02-13", "2025-02-14", "2025-02-15", "2025-02-16", "2025-02-17", "2025-02-18", "2025-02-19", "2025-02-20", "2025-02-21", "2025-02-22", "2025-02-23", "2025-02-24", "2025-02-25", "2025-02-26", "2025-02-27", "2025-02-28", "2025-03-01", "2025-03-02", "2025-03-03"], "y": [6.76, 6.4, 5.88, 6.55, 6.41, 6.35, 6.3, 6.14, 6.5, 6.19, 6.36, 6.24, 6.4, 6.18, 6.37, 6.24, 6.36, 6.17, 6.18, 6.54, 6.06, 6.4, 6.16, 6.37, 6.68, 5.95, 6.23, 6.32, 6.24, 6.16, 5.99, 5.8, 5.76, 6.14, 6.13, 6.4, 6.16, 6.06, 6.42, 6.16, 6.49, 6.03, 6.3, 6.39, 6.05, 6.17, 6.38, 6.35, 5.88, 6.3, 6.14, 5.85, 6.29, 6.18, 6.39, 6.51, 6.46, 6.25, 6.18, 6.53, 6.8, 6.23, 6.38, 6.33, 5.8, 6.28, 6.0, 6.57, 6.33, 6.38, 6.17, 6.11, 6.16, 6.31, 6.35, 6.05, 6.0, 6.61, 6.18, 5.85, 6.27, 6.49, 6.48, 6.25, 6.14, 6.03, 6.21, 6.07, 6.54, 6.13, 6.36]}};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent&&parent.appendChild(e); return e; }
+function tip(host){ let t=host.querySelector('.tip'); if(!t){t=document.createElement('div');t.className='tip';host.appendChild(t);} return t; }
+function showTip(host,x,y,html){ const t=tip(host); t.innerHTML=html; t.style.left=x+'px'; t.style.top=y+'px'; t.style.opacity=1; }
+function hideTip(host){ tip(host).style.opacity=0; }
+function scaleXY(host,svg,cx,cy){ const r=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal; return [cx*r.width/vb.width, cy*r.height/vb.height]; }
+
+// Barras agrupadas: Histórico vs Chatbot
+function grouped(id, cats, a, b, {min=0,max,fmt=v=>v.toFixed(2),unit=''}){
+  const host=document.getElementById(id), W=520, H=300, m={t:24,r:8,b:64,l:36};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'},host);
+  const iw=W-m.l-m.r, ih=H-m.t-m.b, y=v=>m.t+ih-(v-min)/(max-min)*ih;
+  const g=el('g',{class:'grid'},svg);
+  const step=(max-min)/4;
+  for(let i=0;i<=4;i++){ const v=min+step*i; el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v)},g); el('text',{x:m.l-6,y:y(v)+4,'text-anchor':'end'},svg).textContent=v.toFixed(1); }
+  const bw=iw/cats.length, w=Math.min(22,(bw-18)/2);
+  cats.forEach((c,i)=>{
+    const cx=m.l+bw*i+bw/2;
+    [[a[i],css('--hist'),'Histórico',-1],[b[i],css('--violet'),'Con chatbot',1]].forEach(([v,col,name,s])=>{
+      const x=cx+(s<0?-w-1:1), top=y(v), h=m.t+ih-top;
+      el('path',{d:`M${x},${m.t+ih} V${top+4} Q${x},${top} ${x+4},${top} H${x+w-4} Q${x+w},${top} ${x+w},${top+4} V${m.t+ih} Z`,fill:col},svg);
+      el('text',{x:x+w/2,y:top-6,'text-anchor':'middle',class:'val-label'},svg).textContent=fmt(v);
+    });
+    const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:ih,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',()=>{const [px,py]=scaleXY(host,svg,cx,y(Math.max(a[i],b[i])));
+      const d=((b[i]/a[i]-1)*100);
+      showTip(host,px,py,`<b>${c}</b>Histórico: ${fmt(a[i])}${unit}<br>Con chatbot: ${fmt(b[i])}${unit}<br>Variación: ${d>0?'+':''}${d.toFixed(1)}%`);});
+    hit.addEventListener('mouseleave',()=>hideTip(host));
+    const words=c.split(' ');
+    const lines=words.length>2?[words.slice(0,2).join(' '),words.slice(2).join(' ')]:words.length===2&&c.length>12?[words[0],words[1]]:[c];
+    lines.forEach((ln,k)=>{ el('text',{x:cx,y:m.t+ih+18+k*13,'text-anchor':'middle'},svg).textContent=ln; });
+  });
+  el('line',{x1:m.l,x2:W-m.r,y1:m.t+ih,y2:m.t+ih,stroke:css('--ink-3'),'stroke-width':1},svg);
+}
+
+// Línea temporal (dos periodos)
+function trend(id){
+  const host=document.getElementById(id), W=760, H=260, m={t:12,r:10,b:28,l:30};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'},host);
+  const segs=[{d:DATA.trend_hist,col:css('--hist'),name:'Histórico'},{d:DATA.trend_bot,col:css('--violet'),name:'Con chatbot'}];
+  const pts=[]; segs.forEach(s=>s.d.x.forEach((x,i)=>pts.push({t:new Date(x),v:s.d.y[i],s})));
+  const t0=pts[0].t, t1=pts[pts.length-1].t, min=4.5, max=8;
+  const x=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r), y=v=>m.t+(H-m.t-m.b)-(v-min)/(max-min)*(H-m.t-m.b);
+  const g=el('g',{class:'grid'},svg);
+  [5,6,7,8].forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v)},g); el('text',{x:m.l-6,y:y(v)+4,'text-anchor':'end'},svg).textContent=v;});
+  const meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  for(let d=new Date(t0.getFullYear(),t0.getMonth()+1,1); d<=t1; d.setMonth(d.getMonth()+1)){
+    el('text',{x:x(d),y:H-8,'text-anchor':'middle'},svg).textContent=meses[d.getMonth()]+(d.getMonth()===0?' '+d.getFullYear():'');
+  }
+  segs.forEach(s=>{
+    const P=pts.filter(p=>p.s===s), avg=P.reduce((a,p)=>a+p.v,0)/P.length;
+    el('path',{d:P.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+','+y(p.v).toFixed(1)).join(''),fill:'none',stroke:s.col,'stroke-width':2,'stroke-linejoin':'round'},svg);
+    el('line',{x1:x(P[0].t),x2:x(P[P.length-1].t),y1:y(avg),y2:y(avg),stroke:s.col,'stroke-width':1.5,'stroke-dasharray':'5 4',opacity:.9},svg);
+  });
+  const cross=el('line',{y1:m.t,y2:H-m.b,stroke:css('--ink-3'),'stroke-width':1,opacity:0},svg);
+  const dot=el('circle',{r:5,fill:css('--bg'),'stroke-width':2,opacity:0},svg);
+  const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg);
+  hit.addEventListener('mousemove',ev=>{
+    const r=svg.getBoundingClientRect(), vx=(ev.clientX-r.left)*W/r.width;
+    let best=pts[0]; for(const p of pts) if(Math.abs(x(p.t)-vx)<Math.abs(x(best.t)-vx)) best=p;
+    const px=x(best.t), py=y(best.v);
+    cross.setAttribute('x1',px); cross.setAttribute('x2',px); cross.setAttribute('opacity',1);
+    dot.setAttribute('cx',px); dot.setAttribute('cy',py); dot.setAttribute('stroke',best.s.col); dot.setAttribute('opacity',1);
+    const [sx,sy]=scaleXY(host,svg,px,py);
+    showTip(host,sx,sy-8,`<b>${best.t.toLocaleDateString('es-PE',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</b>${best.s.name}: ${best.v.toFixed(2)} s`);
+  });
+  hit.addEventListener('mouseleave',()=>{hideTip(host);cross.setAttribute('opacity',0);dot.setAttribute('opacity',0);});
+}
+
+// Barras simples (confianza IA)
+function bars(id, cats, vals){
+  const host=document.getElementById(id), W=520, H=300, m={t:24,r:8,b:44,l:36}, max=50;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'},host);
+  const iw=W-m.l-m.r, ih=H-m.t-m.b, y=v=>m.t+ih-v/max*ih;
+  const g=el('g',{class:'grid'},svg);
+  [0,10,20,30,40,50].forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v)},g); el('text',{x:m.l-6,y:y(v)+4,'text-anchor':'end'},svg).textContent=v+'%';});
+  const bw=iw/cats.length, w=Math.min(40,bw-20);
+  cats.forEach((c,i)=>{
+    const xx=m.l+bw*i+(bw-w)/2, top=y(vals[i]);
+    el('path',{d:`M${xx},${m.t+ih} V${top+4} Q${xx},${top} ${xx+4},${top} H${xx+w-4} Q${xx+w},${top} ${xx+w},${top+4} V${m.t+ih} Z`,fill:css('--violet')},svg);
+    el('text',{x:xx+w/2,y:top-6,'text-anchor':'middle',class:'val-label'},svg).textContent=vals[i].toFixed(1)+'%';
+    el('text',{x:xx+w/2,y:m.t+ih+18,'text-anchor':'middle'},svg).textContent=c;
+    const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:ih,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',()=>{const [px,py]=scaleXY(host,svg,xx+w/2,top);showTip(host,px,py,`<b>Confianza ${c}%</b>Resueltas: ${vals[i].toFixed(1)}%`);});
+    hit.addEventListener('mouseleave',()=>hideTip(host));
+  });
+  el('text',{x:m.l+iw/2,y:H-4,'text-anchor':'middle'},svg).textContent='Rango de confianza de la IA (%)';
+  el('line',{x1:m.l,x2:W-m.r,y1:m.t+ih,y2:m.t+ih,stroke:css('--ink-3'),'stroke-width':1},svg);
+}
+
+const C=DATA.cats;
+grouped('c-eval', C, DATA.eval_hist, DATA.eval_bot, {min:0,max:4});
+grouped('c-reform', C, DATA.ref_hist, DATA.ref_bot, {min:0,max:2.4});
+trend('c-trend');
+bars('c-conf', DATA.conf.x, DATA.conf.y);
+</script>
+</body>
+</html>
