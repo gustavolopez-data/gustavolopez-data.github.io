@@ -94,7 +94,12 @@ nav ul a:hover{color:var(--ink);text-decoration:none}
 .kpi .val{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
 .kpi .from{font-size:13px;color:var(--ink-3);margin-top:10px}
 .delta{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;margin-left:6px}
-.delta.bad{color:var(--bad)} .delta.good{color:var(--good)}
+.delta.bad{color:var(--bad)}
+.impact{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px;padding:28px;border-radius:var(--radius);background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(192,38,211,.12));border:1px solid rgba(139,92,246,.45)}
+@media(max-width:860px){.impact{grid-template-columns:repeat(2,1fr)}}
+.imp b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.1}
+.imp span{font-size:13px;color:#d9ccf5}
+.gap{display:inline-block;font-size:11px;font-weight:700;color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);border-radius:5px;padding:1px 6px;margin-right:6px} .delta.good{color:var(--good)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}}
 .chart-card h3{font-size:16px;margin-bottom:4px}
@@ -274,18 +279,27 @@ body{background:transparent} html{background:var(--bg)}
   <div class="case-head">
     <div>
       <p class="eyebrow">Caso destacado · Python · Call center</p>
-      <h2>Evaluación de Impacto de un Chatbot de IA en Atención al Cliente</h2>
-      <p class="lead">Un call center implementó un chatbot de IA para apoyar a sus asesores. Comparé 3 meses de operación
-        sin chatbot (3,000 registros agregados) con 3 meses de uso (10,000 interacciones) para medir si realmente mejoró la atención.</p>
+      <h2>Diagnóstico y Optimización de un Chatbot de IA en Atención al Cliente</h2>
+      <p class="lead">Un call center invirtió en un chatbot de IA y asumía que estaba mejorando la atención.
+        Analicé <strong>10,000+ interacciones</strong> frente a 3 meses de histórico y <strong>demostré con datos dónde el chatbot
+        estaba fallando</strong>, antes de escalarlo, con una hoja de ruta clara para corregirlo.</p>
     </div>
     <a class="btn" href="Evaluacion_Impacto_Chatbot_IA.ipynb" download>Descargar notebook ↓</a>
   </div>
 
-  <div class="kpis">
-    <div class="card kpi"><div class="label">Consultas resueltas</div><div class="val">40.5%</div><div class="from">59.5% sin resolver</div></div>
-    <div class="card kpi"><div class="label">Evaluación promedio (1–5)</div><div class="val">3.02<span class="delta bad">▼ 19%</span></div><div class="from">Antes: 3.75</div></div>
-    <div class="card kpi"><div class="label">Reformulaciones por consulta</div><div class="val">2.00<span class="delta bad">▲ 16%</span></div><div class="from">Antes: 1.72</div></div>
-    <div class="card kpi"><div class="label">Tiempo de respuesta</div><div class="val">6.25 s<span class="delta bad">▲ 4%</span></div><div class="from">Antes: 6.02 s</div></div>
+  <div class="impact">
+    <div class="imp"><b>10,000+</b><span>interacciones analizadas con Python</span></div>
+    <div class="imp"><b>5,955</b><span>consultas no resueltas detectadas como oportunidad de mejora</span></div>
+    <div class="imp"><b>2</b><span>categorías críticas priorizadas: Facturación y Devoluciones</span></div>
+    <div class="imp"><b>5</b><span>recomendaciones accionables para el negocio</span></div>
+  </div>
+
+  <p class="eyebrow" style="margin-top:40px">Brechas detectadas en el diagnóstico</p>
+  <div class="kpis" style="margin-top:12px">
+    <div class="card kpi"><div class="label">Tasa de resolución del chatbot</div><div class="val">40.5%</div><div class="from"><span class="gap">Brecha</span> meta sugerida ≥ 80%</div></div>
+    <div class="card kpi"><div class="label">Satisfacción de asesores (1–5)</div><div class="val">3.02</div><div class="from"><span class="gap">−19%</span> vs. 3.75 sin chatbot</div></div>
+    <div class="card kpi"><div class="label">Reformulaciones por consulta</div><div class="val">2.00</div><div class="from"><span class="gap">+16%</span> vs. 1.72 sin chatbot</div></div>
+    <div class="card kpi"><div class="label">Tiempo de respuesta</div><div class="val">6.25 s</div><div class="from"><span class="gap">+4%</span> vs. 6.02 s sin chatbot</div></div>
   </div>
 
   <div class="grid2">
@@ -324,7 +338,7 @@ body{background:transparent} html{background:var(--bg)}
     </div>
   </div>
 
-  <h3 style="margin-top:48px">Hallazgos y recomendaciones</h3>
+  <h3 style="margin-top:48px">Mi propuesta de mejora</h3>
   <div class="insights">
     <div class="insight"><b>Priorizar Facturación y Devoluciones</b><p>Son las peor evaluadas y las que más reformulaciones generan: reentrenar el chatbot con sus casos mal calificados.</p></div>
     <div class="insight"><b>Resolver al primer intento</b><p>Respuestas guiadas, pasos numerados y opciones sugeridas para bajar de 2 reformulaciones por consulta.</p></div>
