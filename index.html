@@ -129,13 +129,54 @@ table.data th{color:var(--ink-3);font-weight:600}
 footer{border-top:1px solid var(--line);padding:56px 0 40px}
 .contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .copy{margin-top:48px;font-size:13px;color:var(--ink-3)}
+
+/* fondo animado */
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+body{background:transparent} html{background:var(--bg)}
+/* metricas */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:56px;padding-top:32px}
+.stat b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--ink-3)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr);row-gap:24px}}
+/* servicios */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:36px}
+.service{position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.service:hover{border-color:var(--violet);transform:translateY(-3px)}
+.service::after{content:"";position:absolute;inset:auto -40px -60px auto;width:160px;height:160px;background:radial-gradient(circle,rgba(139,92,246,.18),transparent 70%)}
+.service .ico{font-size:26px;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:16px}
+.service p{color:var(--ink-2);font-size:15px}
+.service ul{list-style:none;padding:0;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.service li{font:500 11px 'JetBrains Mono',monospace;color:var(--violet-hi);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;counter-reset:st}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{border-top:2px solid var(--violet);padding-top:18px}
+.step::before{counter-increment:st;content:"0" counter(st);font:600 13px 'JetBrains Mono',monospace;color:var(--violet-hi)}
+.step h3{margin-top:8px;font-size:17px}
+.step p{color:var(--ink-2);font-size:14px}
+/* stack */
+.marquee{overflow:hidden;margin-top:36px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:slide 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-weight:600;font-size:15px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);padding:12px 20px;border-radius:12px;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* escritura */
+.role .typed{color:var(--ink)}
+.role .caret{display:inline-block;width:2px;height:1em;background:var(--violet-hi);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* aparicion */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.reveal{opacity:1;transform:none}#net{display:none}}
 </style>
 </head>
 <body>
 
+<canvas id="net" aria-hidden="true"></canvas>
 <nav><div class="wrap">
   <a class="logo" href="#"><img src="assets/logo.svg" alt=""><b>GUS<span>DATA</span></b></a>
   <ul>
+    <li><a href="#servicios">Servicios</a></li>
     <li><a href="#sobre-mi">Sobre mí</a></li>
     <li><a href="#caso">Caso destacado</a></li>
     <li><a href="#proyectos">Proyectos</a></li>
@@ -147,7 +188,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   <div>
     <div class="badge"><span class="dot"></span>Lima, Perú · Disponible para nuevos proyectos</div>
     <h1 class="name"><span class="first">Gustavo</span><br>Mijahuanga López</h1>
-    <p class="role">~/ Especialista en Datos &amp; IA <span>·</span> Data Engineering <span>·</span> BI <span>·</span> Automatización</p>
+    <p class="role">~/ <span class="typed">Especialista en Datos &amp; IA</span><span class="caret"></span></p>
     <p class="lead">Diseño soluciones de datos de punta a punta con <strong>ingeniería de datos</strong>: construyo pipelines
       que integran y modelan la información en <strong>cloud</strong> (Azure, Synapse), la convierto en <strong>dashboards ejecutivos</strong>,
       <strong>automatizo procesos y CRM</strong> y aplico <strong>inteligencia artificial</strong> para que las empresas decidan
@@ -167,7 +208,47 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     </div>
   </div>
   <div class="avatar" aria-hidden="true"><img src="assets/logo.svg" alt=""><b>GUSDATA</b><small>DATA ANALYST</small></div>
-</div></header>
+</div>
+<div class="wrap"><div class="stats">
+  <div class="stat"><b data-count="10000" data-suffix="+">10,000+</b><span>interacciones analizadas en el caso destacado</span></div>
+  <div class="stat"><b data-count="6">6</b><span>especialidades: BI, Data Eng., Automatización, CRM, Cloud e IA</span></div>
+  <div class="stat"><b data-count="3">3</b><span>proyectos públicos en GitHub</span></div>
+  <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>decisiones respaldadas por datos</span></div>
+</div></div>
+</header>
+
+<section id="servicios"><div class="wrap">
+  <p class="eyebrow">Qué hago</p>
+  <h2>Soluciones de datos de punta a punta</h2>
+  <p class="lead">Desde la fuente hasta la decisión: cada etapa del dato, cubierta.</p>
+  <div class="services">
+    <div class="card service reveal"><div class="ico">🛠️</div><h3>Ingeniería de datos</h3><p>Pipelines ETL/ELT que extraen, limpian e integran datos de múltiples fuentes en un modelo único y confiable.</p><ul><li>SQL Server</li><li>T-SQL</li><li>Python</li><li>ETL</li></ul></div>
+    <div class="card service reveal"><div class="ico">☁️</div><h3>Cloud & Data Warehousing</h3><p>Arquitecturas de datos en la nube, escalables y seguras, listas para análisis y reporting.</p><ul><li>Azure</li><li>Synapse</li><li>Data Lake</li></ul></div>
+    <div class="card service reveal"><div class="ico">📊</div><h3>Business Intelligence</h3><p>Dashboards ejecutivos e indicadores claros que muestran qué pasa en el negocio y dónde actuar.</p><ul><li>Power BI</li><li>DAX</li><li>Power Query</li></ul></div>
+    <div class="card service reveal"><div class="ico">⚙️</div><h3>Automatización de procesos</h3><p>Elimino tareas manuales y reportes repetitivos para que el equipo se enfoque en lo que genera valor.</p><ul><li>Python</li><li>Flujos automáticos</li><li>Reportes programados</li></ul></div>
+    <div class="card service reveal"><div class="ico">🤝</div><h3>CRM & datos de clientes</h3><p>Integración y análisis de datos de clientes para medir el embudo comercial, la atención y la retención.</p><ul><li>CRM</li><li>KPIs comerciales</li><li>Customer analytics</li></ul></div>
+    <div class="card service reveal"><div class="ico">🤖</div><h3>Inteligencia Artificial & ML</h3><p>Modelos predictivos y evaluación de soluciones de IA, como chatbots, medidos con métricas reales de negocio.</p><ul><li>scikit-learn</li><li>Modelos predictivos</li><li>IA generativa</li></ul></div>
+  </div>
+</div></section>
+
+<section id="proceso"><div class="wrap">
+  <p class="eyebrow">Cómo trabajo</p>
+  <h2>Del problema al resultado en 4 pasos</h2>
+  <div class="steps">
+    <div class="step reveal"><h3>Entender</h3><p>Defino la pregunta de negocio y los KPIs que realmente importan.</p></div>
+    <div class="step reveal"><h3>Integrar</h3><p>Conecto, limpio y modelo las fuentes de datos en la nube.</p></div>
+    <div class="step reveal"><h3>Analizar</h3><p>Exploro, visualizo y aplico modelos para encontrar los insights.</p></div>
+    <div class="step reveal"><h3>Automatizar</h3><p>Dejo dashboards y procesos funcionando solos, listos para decidir.</p></div>
+  </div>
+</div></section>
+
+<section id="stack" style="padding:56px 0"><div class="wrap">
+  <p class="eyebrow">Stack tecnológico</p>
+  <div class="marquee"><div class="track">
+    <span>Power BI</span><span>SQL Server</span><span>T-SQL</span><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Azure</span><span>Azure Synapse</span><span>DAX</span><span>Power Query</span><span>Plotly</span><span>RStudio</span><span>Excel</span><span>Git & GitHub</span>
+    <span>Power BI</span><span>SQL Server</span><span>T-SQL</span><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Azure</span><span>Azure Synapse</span><span>DAX</span><span>Power Query</span><span>Plotly</span><span>RStudio</span><span>Excel</span><span>Git & GitHub</span>
+  </div></div>
+</div></section>
 
 <section id="sobre-mi"><div class="wrap">
   <p class="eyebrow">Sobre mí</p>
@@ -399,6 +480,37 @@ grouped('c-eval', C, DATA.eval_hist, DATA.eval_bot, {min:0,max:4});
 grouped('c-reform', C, DATA.ref_hist, DATA.ref_bot, {min:0,max:2.4});
 trend('c-trend');
 bars('c-conf', DATA.conf.x, DATA.conf.y);
+
+// ---- fondo de red de datos ----
+(function(){
+  const c=document.getElementById('net'); if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const x=c.getContext('2d'); let W,H,P=[];
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(70,Math.floor(W*H/22000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}));}
+  function draw(){x.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+    for(let i=0;i<P.length;i++){const a=P[i];x.fillStyle='rgba(180,140,255,.7)';x.fillRect(a.x-1,a.y-1,2,2);
+      for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){x.strokeStyle=`rgba(139,92,246,${.22*(1-d/140)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}}
+    requestAnimationFrame(draw);}
+  addEventListener('resize',size); size(); draw();
+})();
+// ---- efecto de escritura ----
+(function(){
+  const el=document.querySelector('.role .typed'); if(!el) return;
+  const words=['Especialista en Datos & IA','Data Engineering','Business Intelligence','Automatización & CRM','Cloud · Azure'];
+  let w=0,i=words[0].length,del=true;
+  (function tick(){const t=words[w];el.textContent=t.slice(0,i);
+    if(del){i--; if(i<0){del=false;w=(w+1)%words.length;i=0;}}
+    else{i++; if(i>words[w].length){del=true;setTimeout(tick,1800);return;}}
+    setTimeout(tick,del?40:80);})();
+})();
+// ---- contadores y aparicion ----
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+    if(t.dataset.count){const n=+t.dataset.count,suf=t.dataset.suffix||'',t0=performance.now();
+      (function f(now){const k=Math.min(1,(now-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));t.textContent=v.toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(f);})(t0);}
+    else t.classList.add('in');}),{threshold:.2});
+  document.querySelectorAll('[data-count],.reveal').forEach(e=>io.observe(e));
+})();
 </script>
 </body>
 </html>
