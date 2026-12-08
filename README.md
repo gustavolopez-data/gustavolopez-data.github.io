@@ -1,6 +1,6 @@
 # GUSDATA · Portafolio de Gustavo Lopez, Data Analyst
 
-Sitio web: **https://gustavo123-hub.github.io**
+Sitio web: **https://gustavolopez-data.github.io**
 
 ## Contenido
 - `index.html`: portafolio (sobre mí, habilidades, caso destacado, proyectos, contacto).
