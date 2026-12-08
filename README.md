@@ -1,4 +1,4 @@
-# GUSDATA · Portafolio de Gustavo López, Data Analyst
+# GUSDATA · Portafolio de Gustavo Lopez, Data Analyst
 
 Sitio web: **https://gustavo123-hub.github.io**
 
