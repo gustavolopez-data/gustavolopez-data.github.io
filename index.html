@@ -99,6 +99,10 @@ nav ul a:hover{color:var(--ink);text-decoration:none}
 @media(max-width:860px){.impact{grid-template-columns:repeat(2,1fr)}}
 .imp b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.1}
 .imp span{font-size:13px;color:#d9ccf5}
+.proj .card{border-color:rgba(74,222,128,.35);background:linear-gradient(160deg,rgba(74,222,128,.07),var(--surface) 60%)}
+.proj .val{font-size:28px}
+.up{color:var(--good)}
+.win{display:inline-block;font-size:11px;font-weight:700;color:var(--good);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);border-radius:5px;padding:1px 6px;margin-right:6px}
 .gap{display:inline-block;font-size:11px;font-weight:700;color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);border-radius:5px;padding:1px 6px;margin-right:6px} .delta.good{color:var(--good)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}}
@@ -301,6 +305,15 @@ body{background:transparent} html{background:var(--bg)}
     <div class="card kpi"><div class="label">Reformulaciones por consulta</div><div class="val">2.00</div><div class="from"><span class="gap">+16%</span> vs. 1.72 sin chatbot</div></div>
     <div class="card kpi"><div class="label">Tiempo de respuesta</div><div class="val">6.25 s</div><div class="from"><span class="gap">+4%</span> vs. 6.02 s sin chatbot</div></div>
   </div>
+
+  <p class="eyebrow" style="margin-top:40px">Impacto proyectado al aplicar mis recomendaciones</p>
+  <div class="kpis proj" style="margin-top:12px">
+    <div class="card kpi"><div class="label">Tasa de resolución</div><div class="val">40.5% → <span class="up">60%</span></div><div class="from"><span class="win">+1,950</span> consultas resueltas por trimestre</div></div>
+    <div class="card kpi"><div class="label">Reformulaciones por consulta</div><div class="val">2.00 → <span class="up">1.72</span></div><div class="from"><span class="win">−2,800</span> reformulaciones por trimestre</div></div>
+    <div class="card kpi"><div class="label">Satisfacción de asesores</div><div class="val">3.02 → <span class="up">3.75</span></div><div class="from"><span class="win">+24%</span> recuperando el nivel previo</div></div>
+    <div class="card kpi"><div class="label">Consultas derivadas a tiempo</div><div class="val"><span class="up">5,955</span></div><div class="from"><span class="win">100%</span> con derivación automática a un asesor</div></div>
+  </div>
+  <p class="muted" style="font-size:12px;margin:-16px 0 32px">Escenario estimado sobre las 10,000 interacciones del periodo analizado (3 meses). Meta conservadora de resolución: 60%.</p>
 
   <div class="grid2">
     <div class="card chart-card">
